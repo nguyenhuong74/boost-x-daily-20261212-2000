@@ -60,6 +60,7 @@ async function main() {
   }
 
   const seen = new Set();
+  const handles = new Set();
   for (const [index, url] of posts.entries()) {
     if (typeof url !== "string") {
       fail(`posts[${index}] is not a string`);
@@ -71,6 +72,11 @@ async function main() {
       fail(`duplicate URL in "posts": ${url}`);
     }
     seen.add(url);
+    // The bounty requires all posts to come from one X account.
+    handles.add(url.split("/")[3]);
+  }
+  if (handles.size !== 1) {
+    fail(`all post URLs must come from the same X handle, found ${handles.size}`);
   }
 
   try {
